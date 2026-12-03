@@ -1,0 +1,7 @@
+"species","contrast","ratio","pct_change","direction","p_value","significant"
+"Campanula rotundifolia","Early flowering / Simultaneous flowering",2.22742320953766,122.7,"more",0.087,"ns"
+"Campanula rotundifolia","Early flowering / Late flowering",2.83845602833779,183.8,"more",0.001,"sig"
+"Campanula rotundifolia","Simultaneous flowering / Late flowering",1.27432273138923,27.4,"more",0.824,"ns"
+"Hypochaeris radicata","Early flowering / Simultaneous flowering",2.4064510475392,140.6,"more",0,"sig"
+"Hypochaeris radicata","Early flowering / Late flowering",2.91714325544684,191.7,"more",0,"sig"
+"Hypochaeris radicata","Simultaneous flowering / Late flowering",1.21221799148163,21.2,"more",0.745,"ns"

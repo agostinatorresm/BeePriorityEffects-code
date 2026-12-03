@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Scientific decisions</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Scientific decisions</h1>
+<h3 class="subtitle">BeePriorityEffects – Torres, Chen, Hille Ris
+Lambers &amp; Waters (2026), <em>Oikos</em> e12587</h3>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#data-sources" id="toc-data-sources">1. Data
+sources</a></li>
+<li><a href="#bee-foraging-data" id="toc-bee-foraging-data">2. Bee
+foraging data</a>
+<ul>
+<li><a href="#round-2-duplication-fixed" id="toc-round-2-duplication-fixed">2.1 Round-2 duplication <span class="tag fixed">fixed</span></a></li>
+<li><a href="#bout-counts-for-b5-b6-g5-g6-kept-as-recorded" id="toc-bout-counts-for-b5-b6-g5-g6-kept-as-recorded">2.2 Bout counts
+for B5, B6, G5, G6 <span class="tag kept">kept as
+recorded</span></a></li>
+<li><a href="#columns-with-unclear-meaning-not-used" id="toc-columns-with-unclear-meaning-not-used">2.3 Columns with unclear
+meaning <span class="tag info">not used</span></a></li>
+<li><a href="#treatment-codes-verified" id="toc-treatment-codes-verified">2.4 Treatment codes <span class="tag fixed">verified</span></a></li>
+<li><a href="#bout-duration-of-g2-stage-a-fixed" id="toc-bout-duration-of-g2-stage-a-fixed">2.5 Bout duration of G2,
+stage A <span class="tag fixed">fixed</span></a></li>
+<li><a href="#derived-variables" id="toc-derived-variables">2.6 Derived
+variables</a></li>
+<li><a href="#other-recorded-values-kept-as-recorded" id="toc-other-recorded-values-kept-as-recorded">2.7 Other recorded
+values <span class="tag kept">kept as recorded</span></a></li>
+</ul></li>
+<li><a href="#seed-data" id="toc-seed-data">3. Seed data</a>
+<ul>
+<li><a href="#round-labels-of-bag-tracked-samples-fixed" id="toc-round-labels-of-bag-tracked-samples-fixed">3.1 Round labels of
+bag-tracked samples <span class="tag fixed">fixed</span></a></li>
+<li><a href="#dates" id="toc-dates">3.2 Dates</a></li>
+<li><a href="#other-details" id="toc-other-details">3.3 Other
+details</a></li>
+</ul></li>
+<li><a href="#modelling-decisions" id="toc-modelling-decisions">4.
+Modelling decisions</a>
+<ul>
+<li><a href="#visit-frequency-tweedie-instead-of-gamma" id="toc-visit-frequency-tweedie-instead-of-gamma">4.1 Visit frequency:
+Tweedie instead of Gamma</a></li>
+<li><a href="#visit-frequency-separate-models-per-species" id="toc-visit-frequency-separate-models-per-species">4.2 Visit
+frequency: separate models per species</a></li>
+<li><a href="#reference-levels" id="toc-reference-levels">4.3 Reference
+levels</a></li>
+<li><a href="#stage-dependent-models" id="toc-stage-dependent-models">4.4 Stage-dependent models</a></li>
+<li><a href="#colony" id="toc-colony">4.5 Colony</a></li>
+<li><a href="#seed-models" id="toc-seed-models">4.6 Seed models</a></li>
+<li><a href="#inference-and-effect-sizes" id="toc-inference-and-effect-sizes">4.7 Inference and effect
+sizes</a></li>
+</ul></li>
+</ul>
+</div>
+
+<style type="text/css">
+
+:root {
+--ground: #FDFCF9; --surface: #F6F1E7; --surface-2: #EDE2CB;
+--ink: #2E2116; --ink-soft: #7C6A56; --taupe: #937B6A; --line: #E7DBC0;
+--terracotta: #E5C2AE; --terracotta-ink: #DE7C4A; --peach: #F2E1D2;
+--olive: #91AEAC; --olive-ink: #4F6A68; --gold: #E0C37E;
+--grain: url("data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.045 0"></feColorMatrix></filter><rect width="100%25" height="100%25" filter="url(%23n)"></rect></svg>");
+  --underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2,6 C15,2 25,9 38,5 C51,1 61,8 74,4 C87,1 97,7 110,3 C114,2 117,4 118,5' fill='none' stroke='%23DE7C4A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0 auto; max-width: 980px; padding: 56px clamp(20px, 5vw, 56px) 96px;
+  background-color: var(--ground); background-image: var(--grain);
+  color: var(--ink); font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300; font-size: 17px; line-height: 1.65; letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+strong, b { font-weight: 600; }
+a { color: var(--olive-ink); text-decoration-color: var(--olive); text-underline-offset: 3px; }
+a:hover { color: var(--terracotta-ink); }
+h1, h2, h3, h4 {
+  font-family: "Alegreya Sans", Georgia, "Times New Roman", sans-serif;
+  font-weight: 300; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+}
+#header { margin-bottom: 28px; }
+#header::before {
+  content: "BeePriorityEffects · data & code"; display: block; margin-bottom: 14px;
+  font-family: "Alegreya Sans", Georgia, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--terracotta-ink);
+}
+h1.title { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; letter-spacing: 0.07em; margin: 0; }
+h3.subtitle {
+  font-family: "Raleway", ui-sans-serif, system-ui, sans-serif; text-transform: none;
+  font-weight: 500; letter-spacing: 0.01em; font-size: 1.05rem; color: var(--olive-ink); margin-top: 16px;
+}
+h2 {
+  font-size: 1.55rem; margin: 64px 0 18px; padding-bottom: 12px;
+  background: var(--underline) left bottom / 150px 10px no-repeat;
+}
+h3 { font-size: 1.12rem; margin: 36px 0 10px; letter-spacing: 0.07em; }
+p, li { max-width: 68ch; }
+code {
+  font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink);
+  background: var(--surface); padding: 1px 6px; border-radius: 2px; letter-spacing: 0;
+}
+pre { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; border-radius: 2px; overflow-x: auto; }
+table { border-collapse: collapse; margin: 14px 0 22px; font-size: 0.92rem; background: rgba(253,252,249,0.6); }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: "Alegreya Sans", Georgia, sans-serif; font-weight: 400; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.82rem; color: var(--ink-soft);
+  background: var(--surface); border-bottom: 1px solid var(--surface-2);
+}
+.tag {
+  display: inline-block; font-family: "Raleway", sans-serif; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px;
+  margin-left: 10px; vertical-align: 3px;
+}
+.fixed { background: #DCE6E5; color: var(--olive-ink); }
+.kept  { background: var(--peach); color: #A4532A; }
+.info  { background: var(--surface-2); color: var(--ink-soft); }
+.box {
+  background: var(--surface); border-left: 2px solid var(--terracotta);
+  padding: 14px 18px; margin: 16px 0; max-width: 72ch;
+}
+.box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+.check { color: var(--olive-ink); font-weight: 600; }
+#TOC {
+  background: var(--surface); border: 1px solid var(--line); padding: 18px 26px 14px; margin: 8px 0 24px;
+  font-size: 0.92rem;
+}
+#TOC::before {
+  content: "Contents"; display: block; margin-bottom: 6px; font-family: "Alegreya Sans", Georgia, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta-ink); font-size: 0.82rem;
+}
+#TOC ul { list-style: none; padding-left: 0; margin: 4px 0; }
+#TOC ul ul { padding-left: 18px; }
+#TOC a { color: var(--ink); text-decoration: none; }
+#TOC a:hover { color: var(--terracotta-ink); }
+hr { border: none; height: 1px; background: var(--line); margin: 56px 0 18px; }
+small { color: var(--ink-soft); }
+</style>
+<script>
+/* web fonts of the website; loaded when viewed online, system fonts otherwise */
+(function () {
+  var l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400&family=Raleway:wght@300;400;500;600&display=swap";
+  document.head.appendChild(l);
+})();
+</script>
+<p>This document records the data-handling and modelling decisions
+behind the paper. It is generated by
+<code>scientific_decisions.Rmd</code> from the raw data in
+<code>bees/data/</code> and <code>seeds/data/</code> and the cleaned
+data in <code>*/data_clean/</code>, so every number below is computed,
+not typed. Rendered on 2026-12-03. The decisions themselves are
+implemented in <code>bees/code/00_bee_data_clean.R</code>,
+<code>seeds/code/00_seed_data_clean.R</code> and the <code>01_</code>
+analysis scripts. Nothing in <code>data_clean/</code> was edited by
+hand.</p>
+<div id="data-sources" class="section level2">
+<h2>1. Data sources</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bees/data/BeeForagingData_Round1.xlsx</code></td>
+<td>Original data: 150 bouts, 30 bees, 2012-08-17 to 2012-09-20.
+Includes the round-2 bees (see 2.1).</td>
+</tr>
+<tr class="even">
+<td><code>bees/data/BeeForagingData_Round2.xlsx</code></td>
+<td>Original data for round 2: 90 bouts, 18 bees, 2012-09-05 to
+2012-09-20.</td>
+</tr>
+<tr class="odd">
+<td><code>seeds/data/SeedData_combined.csv</code></td>
+<td>Original seed counts and weights: 194 rows.</td>
+</tr>
+</tbody>
+</table>
+<p>The two bee files are the source of truth. They were never edited by
+hand, and their <code>Date</code> column is stored as a real Excel date,
+not as text, so there is no dd/mm vs mm/dd ambiguity. All dates are real
+dates within August–September 2012: <span class="check">✓
+verified</span>.</p>
+<p><strong>Not used as data sources</strong> (kept in the authors’
+working archive for provenance only): hand-edited csv/xlsx copies of the
+round files, and <code>UTF-8複本_BeeForagingData2012_csv.xlsx</code>, a
+backup copy with dates stored as text; its content otherwise matches
+Round1.xlsx.</p>
+</div>
+<div id="bee-foraging-data" class="section level2">
+<h2>2. Bee foraging data</h2>
+<div id="round-2-duplication-fixed" class="section level3">
+<h3>2.1 Round-2 duplication <span class="tag fixed">fixed</span></h3>
+<p><code>BeeForagingData_Round1.xlsx</code> contains every bee,
+including the September (round-2) bees that also appear in
+<code>Round2.xlsx</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+file
+</th>
+<th style="text-align:left;">
+month
+</th>
+<th style="text-align:right;">
+bouts
+</th>
+<th style="text-align:right;">
+bees
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Round1.xlsx
+</td>
+<td style="text-align:left;">
+August
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+12
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Round1.xlsx
+</td>
+<td style="text-align:left;">
+September
+</td>
+<td style="text-align:right;">
+90
+</td>
+<td style="text-align:right;">
+18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Round2.xlsx
+</td>
+<td style="text-align:left;">
+September
+</td>
+<td style="text-align:right;">
+90
+</td>
+<td style="text-align:right;">
+18
+</td>
+</tr>
+</tbody>
+</table>
+<p>Stacking both files gives 240 bouts. After removing duplicated rows
+and assigning round from the observation month (August = round 1,
+September = round 2), the cleaned data contain <strong>150
+bouts</strong> by 30 bees, or 300 rows in long format (bout × plant
+species). The duplicated version had 480 rows in long format.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right;">
+round
+</th>
+<th style="text-align:right;">
+bouts
+</th>
+<th style="text-align:right;">
+bees
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+60
+</td>
+<td style="text-align:right;">
+12
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+90
+</td>
+<td style="text-align:right;">
+18
+</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Consequence.</strong> Each treatment was run with these bees
+per round:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+treatment
+</th>
+<th style="text-align:right;">
+round
+</th>
+<th style="text-align:right;">
+bees
+</th>
+<th style="text-align:right;">
+bouts
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+cam_first
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+30
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+cam_first
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+30
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hyp_first
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+30
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+hyp_first
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+30
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+simult
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+30
+</td>
+</tr>
+</tbody>
+</table>
+<p>The simultaneous treatment exists only in round 2, so treatment and
+round are partly collinear in models that include both. Collinearity was
+checked with <code>performance::check_collinearity()</code>. The VIF of
+round stayed low (about 1.1–1.2), and the higher VIFs of treatment,
+stage and their interaction come from the interaction terms and the
+structurally empty cells.</p>
+</div>
+<p><em>Note:</em> <code>NCamrotIndividuals</code> differs between the
+two files in 6 matching row(s). The column is not used in any analysis
+and was left out of the de-duplication key.</p>
+</div>
+<div id="bout-counts-for-b5-b6-g5-g6-kept-as-recorded" class="section level3">
+<h3>2.2 Bout counts for B5, B6, G5, G6 <span class="tag kept">kept as
+recorded</span></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+bee_id
+</th>
+<th style="text-align:left;">
+treatment
+</th>
+<th style="text-align:right;">
+bouts
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+B5
+</td>
+<td style="text-align:left;">
+simult
+</td>
+<td style="text-align:right;">
+6
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+B6
+</td>
+<td style="text-align:left;">
+simult
+</td>
+<td style="text-align:right;">
+4
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+G5
+</td>
+<td style="text-align:left;">
+simult
+</td>
+<td style="text-align:right;">
+4
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+G6
+</td>
+<td style="text-align:left;">
+simult
+</td>
+<td style="text-align:right;">
+6
+</td>
+</tr>
+</tbody>
+</table>
+<p>All other bees have 5 bouts (one per stage). The same pattern appears
+in both raw files. <strong>Working hypothesis:</strong> the same bee was
+recorded under two IDs on the same day (for example, B5’s extra stage-E
+bout belongs to B6, and G6’s extra stage-B bout belongs to G5). This
+could not be confirmed against the original field sheets, so no
+correction was applied.</p>
+</div>
+<div id="columns-with-unclear-meaning-not-used" class="section level3">
+<h3>2.3 Columns with unclear meaning <span class="tag info">not
+used</span></h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Raw column</th>
+<th>Documented meaning</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>T</code></td>
+<td>“time researcher determined foraging bout had ended”; method not
+documented</td>
+<td>dropped</td>
+</tr>
+<tr class="even">
+<td><code>ObHour</code></td>
+<td>undocumented (“I am not sure what this is” in the original data
+dictionary)</td>
+<td>dropped</td>
+</tr>
+<tr class="odd">
+<td><code>LFSpec</code></td>
+<td>possibly “last foraged species”, flagged “?” by the original
+author</td>
+<td>not carried into the analysis data</td>
+</tr>
+</tbody>
+</table>
+<p><code>StartTime</code>, <code>PCamrot</code>, <code>PHyprad</code>,
+<code>PatchSize</code>, <code>NCamrotIndividuals</code> and
+<code>NHypradIndivduals</code> are also not carried into
+<code>bee_data_long.csv</code>, because the analysis does not need
+them.</p>
+</div>
+<div id="treatment-codes-verified" class="section level3">
+<h3>2.4 Treatment codes <span class="tag fixed">verified</span></h3>
+<p>An earlier data dictionary describes Treatment 1 as starting with
+100% <em>H. radicata</em>, which would make Treatment 1 =
+<code>hyp_first</code>. The raw data show the opposite. At stage A, the
+flowers in the arrays were:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+Treatment
+</th>
+<th style="text-align:left;">
+Campanula flowers
+</th>
+<th style="text-align:left;">
+Hypochaeris flowers
+</th>
+<th style="text-align:right;">
+bees
+</th>
+<th style="text-align:left;">
+Assigned label
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+1
+</td>
+<td style="text-align:left;">
+40
+</td>
+<td style="text-align:left;">
+0
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:left;">
+cam_first
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+2
+</td>
+<td style="text-align:left;">
+20
+</td>
+<td style="text-align:left;">
+20
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:left;">
+simult
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+3
+</td>
+<td style="text-align:left;">
+0
+</td>
+<td style="text-align:left;">
+40
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:left;">
+hyp_first
+</td>
+</tr>
+</tbody>
+</table>
+<p>Treatment 1 starts with only <em>Campanula</em>, so <strong>the
+dictionary is wrong, not the data</strong>. The mapping used is 1 =
+<code>cam_first</code>, 2 = <code>simult</code>, 3 =
+<code>hyp_first</code>.</p>
+</div>
+<div id="bout-duration-of-g2-stage-a-fixed" class="section level3">
+<h3>2.5 Bout duration of G2, stage A <span class="tag fixed">fixed</span></h3>
+<p>In Round1.xlsx this value was stored as a clock time: “2.55” had been
+typed as “2:55” and Excel converted it. Read as a number, the cell is
+0.12152777777777778 (a fraction of a day). It is set to <strong>2.55
+min</strong>, as confirmed by the authors.</p>
+<p>The documented formula <code>ForageDuration = T − warmup</code> could
+not be used to reconstruct it. In the raw data the formula is off by
++0.5 in 127 of 131 complete rows
+(<code>T − warmup − 0.5 = ForageDuration</code>).</p>
+</div>
+<div id="derived-variables" class="section level3">
+<h3>2.6 Derived variables</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Definition</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>freq</code></td>
+<td><code>visit_num / flower_num</code></td>
+<td>When the focal species had no flowers in the array
+(<code>flower_num</code> = 0), <code>visit_num</code> is set to NA and
+the row is excluded from the models (48 rows).</td>
+</tr>
+<tr class="even">
+<td><code>freq_time</code></td>
+<td><code>freq / bout_duration</code> (visits flower<sup>−1</sup>
+min<sup>−1</sup>)</td>
+<td>Response variable for visit frequency. True zeros are kept (68 zero
+values).</td>
+</tr>
+<tr class="odd">
+<td><code>freq_time_adj</code></td>
+<td><code>freq_time</code> with zeros set to 0.001</td>
+<td>From an earlier Gamma model. Kept for transparency; not used (see
+4.1).</td>
+</tr>
+<tr class="even">
+<td><code>handling_time</code></td>
+<td><code>bout_duration / visit_num</code> (min per visit)</td>
+<td>A proxy, because only the total bout duration was recorded. NA when
+the species received no visits.</td>
+</tr>
+<tr class="odd">
+<td><code>arrival</code></td>
+<td>Early, Simultaneous or Late flowering</td>
+<td>Relative to the other species: in <code>cam_first</code>,
+<em>Campanula</em> is “Early” and <em>Hypochaeris</em> is “Late”.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="other-recorded-values-kept-as-recorded" class="section level3">
+<h3>2.7 Other recorded values <span class="tag kept">kept as
+recorded</span></h3>
+<ul>
+<li><strong>7 bouts with <code>bout_duration</code> = 0</strong> (E):
+the bee did not forage within the observation window
+(<code>warmup</code> = 60). They enter the visit-frequency models as
+zero visits.</li>
+<li><strong>4 slightly negative <code>warmup</code> values</strong>
+(-2.8, -0.5, -0.25, -0.05 min), kept as recorded. <code>warmup</code> is
+not used in any model.</li>
+<li><strong>2 bouts without a recorded duration</strong> (R2 D; G6 D).
+Their visit frequency and handling time are NA.</li>
+</ul>
+</div>
+</div>
+<div id="seed-data" class="section level2">
+<h2>3. Seed data</h2>
+<div id="round-labels-of-bag-tracked-samples-fixed" class="section level3">
+<h3>3.1 Round labels of bag-tracked samples <span class="tag fixed">fixed</span></h3>
+<p>In the raw file, all 104 rows tracked with a numbered bag (Comments =
+“BAG1” … “BAG14”) carry the same round label:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right;">
+raw Round
+</th>
+<th style="text-align:right;">
+bagged rows
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+104
+</td>
+</tr>
+</tbody>
+</table>
+<p>Cross-checking bag numbers against a previously used cleaned version
+of the dataset showed an exceptionless pattern: <strong>bags 1–9 belong
+to round 1 and bags 10–14 to round 2</strong>. This rule is applied
+explicitly in code:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+bags
+</th>
+<th style="text-align:right;">
+corrected round
+</th>
+<th style="text-align:right;">
+rows
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+BAG1 to BAG9
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+63
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+BAG10 to BAG14
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+41
+</td>
+</tr>
+</tbody>
+</table>
+<p>Result in the cleaned data: round 1 = 118 rows, round 2 = 76 rows.
+This is identical to the earlier cleaned dataset (118 / 76) <span class="check">✓ verified</span>.</p>
+<div class="box">
+<p><strong>Limitation.</strong> 90 of the 194 rows have no bag number.
+Their round label cannot be checked independently and is kept as
+recorded.</p>
+</div>
+</div>
+<div id="dates" class="section level3">
+<h3>3.2 Dates</h3>
+<p><code>date</code> is the seed <em>collection</em> date (2012-11-20 to
+2012-12-04), not the date of the experiment, so it is never used to
+infer round. Raw dates are dd/mm/yyyy text and are stored as
+yyyy-mm-dd.</p>
+</div>
+<div id="other-details" class="section level3">
+<h3>3.3 Other details</h3>
+<ul>
+<li>Species labels are standardised. The raw file uses: ‘CamRot’,
+‘CamRot’, ‘HypRad’ (note the trailing space).</li>
+<li>1 row(s) have stage “?” in the raw data. They are kept, because
+stage is not used in the seed models.</li>
+<li>Flowers were pooled across plants and plant identity was not
+recorded, so plant cannot be modelled (see 4.6).</li>
+</ul>
+<p>Final seed sample sizes:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+species
+</th>
+<th style="text-align:left;">
+flowering_order
+</th>
+<th style="text-align:right;">
+round 1
+</th>
+<th style="text-align:right;">
+round 2
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Early flowering
+</td>
+<td style="text-align:right;">
+21
+</td>
+<td style="text-align:right;">
+16
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Late flowering
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Simultaneous flowering
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+1
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Early flowering
+</td>
+<td style="text-align:right;">
+17
+</td>
+<td style="text-align:right;">
+8
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Late flowering
+</td>
+<td style="text-align:right;">
+28
+</td>
+<td style="text-align:right;">
+13
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Simultaneous flowering
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+20
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="modelling-decisions" class="section level2">
+<h2>4. Modelling decisions</h2>
+<p>All models were fitted with glmmTMB and checked with DHARMa. See
+<code>bees/code/01_bee_data_analyses.R</code> and
+<code>seeds/code/01_seed_data_analyses.R</code>.</p>
+<div id="visit-frequency-tweedie-instead-of-gamma" class="section level3">
+<h3>4.1 Visit frequency: Tweedie instead of Gamma</h3>
+<p>Visit frequency contains true zeros (27% of usable rows): bees that
+did not visit a species in a bout. A Gamma model would need a
+pseudo-count (the 0.001 in <code>freq_time_adj</code>). The Tweedie
+distribution (compound Poisson–Gamma, log link, 1 &lt; p &lt; 2) handles
+zeros natively and was used instead.</p>
+</div>
+<div id="visit-frequency-separate-models-per-species" class="section level3">
+<h3>4.2 Visit frequency: separate models per species</h3>
+<p>A single model with <code>plant_spp × arrival</code> was singular
+under every random-effect structure tried (bee variance collapsing to
+zero, or a ±1 random-effect correlation). Fitting one model per species
+resolved this without changing the qualitative pattern of the fixed
+effects.</p>
+<div class="box">
+<p><strong>Trade-off:</strong> whether the flowering-order effect
+differs <em>between</em> species is not formally tested; only
+within-species effects are.</p>
+</div>
+</div>
+<div id="reference-levels" class="section level3">
+<h3>4.3 Reference levels</h3>
+<ul>
+<li>Per-species models use the species’ own early-flowering treatment as
+reference (<code>cam_first</code> for <em>Campanula</em>,
+<code>hyp_first</code> for <em>Hypochaeris</em>), so both are read the
+same way: simultaneous and late vs. early.</li>
+<li>The switches model (both species together) uses <code>simult</code>
+as reference, because no treatment is “early” for both species.</li>
+</ul>
+</div>
+<div id="stage-dependent-models" class="section level3">
+<h3>4.4 Stage-dependent models</h3>
+<ul>
+<li>Treatment × stage models leave some combinations without data
+(e.g. stage E for some treatments). Those terms are aliased and dropped
+by glmmTMB, so terms are tested with <code>drop1()</code> instead of
+<code>Anova()</code>.</li>
+<li><strong>Switches</strong> (negative binomial GLMM) use stages B–D
+only: at stage A no second species is present, and stage E is the end of
+the sequence. The treatment × stage interaction was not retained: it was
+non-significant (p = 0.48) and caused complete separation (all zeros in
+simult × stage B).</li>
+<li><strong>Handling time</strong> (Gamma GLMM): the
+<em>Hypochaeris</em> model shows a minor deviation from uniformity in
+DHARMa (KS p = 0.009) with adequate dispersion (p = 0.108). Gamma was
+kept because the results were robust to alternative families.</li>
+</ul>
+</div>
+<div id="colony" class="section level3">
+<h3>4.5 Colony</h3>
+<p>With only 0 colonies, colony cannot be estimated reliably as a random
+effect. It was tested as a fixed effect in a sensitivity analysis (per
+species, AIC and Type III Wald tests). Bee ID is the random intercept in
+all bee models.</p>
+</div>
+<div id="seed-models" class="section level3">
+<h3>4.6 Seed models</h3>
+<p>Seed number: negative binomial GLM. Seed weight: Tweedie GLM (log
+link), which handles flowers that produced no seeds (121 of 194 rows).
+Fixed effects: flowering order + round. There is no random effect,
+because plant identity was not recorded.</p>
+</div>
+<div id="inference-and-effect-sizes" class="section level3">
+<h3>4.7 Inference and effect sizes</h3>
+<p>p-values for fixed effects (Supporting information tables) are Wald
+tests against the reference level. Pairwise contrasts between all three
+flowering orders come from <code>emmeans</code> and are Tukey-adjusted.
+Percentage differences in the Results are ratios of estimated marginal
+means on the response scale. The two tests can differ for the same
+comparison: <em>Campanula</em> visit frequency early vs. simultaneous
+has p = 0.034 (Wald) and p = 0.087 (Tukey), which is why the paper calls
+that difference not statistically robust.</p>
+<p><strong>Visit frequency</strong> (Tukey-adjusted pairwise contrasts;
+<code>pct_change</code> = % more visits in the first group):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+species
+</th>
+<th style="text-align:left;">
+contrast
+</th>
+<th style="text-align:right;">
+ratio
+</th>
+<th style="text-align:right;">
+pct_change
+</th>
+<th style="text-align:left;">
+direction
+</th>
+<th style="text-align:right;">
+p_value
+</th>
+<th style="text-align:left;">
+significant
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+2.23
+</td>
+<td style="text-align:right;">
+122.7
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.087
+</td>
+<td style="text-align:left;">
+ns
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+2.84
+</td>
+<td style="text-align:right;">
+183.8
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:left;">
+sig
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+1.27
+</td>
+<td style="text-align:right;">
+27.4
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.824
+</td>
+<td style="text-align:left;">
+ns
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+2.41
+</td>
+<td style="text-align:right;">
+140.6
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.000
+</td>
+<td style="text-align:left;">
+sig
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+2.92
+</td>
+<td style="text-align:right;">
+191.7
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.000
+</td>
+<td style="text-align:left;">
+sig
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+1.21
+</td>
+<td style="text-align:right;">
+21.2
+</td>
+<td style="text-align:left;">
+more
+</td>
+<td style="text-align:right;">
+0.745
+</td>
+<td style="text-align:left;">
+ns
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seed number and weight</strong> (Tukey-adjusted pairwise
+contrasts):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+species
+</th>
+<th style="text-align:left;">
+variable
+</th>
+<th style="text-align:left;">
+contrast
+</th>
+<th style="text-align:right;">
+ratio
+</th>
+<th style="text-align:right;">
+pct_change
+</th>
+<th style="text-align:right;">
+p_value
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+1.53
+</td>
+<td style="text-align:right;">
+53.4
+</td>
+<td style="text-align:right;">
+0.897
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+6.56
+</td>
+<td style="text-align:right;">
+556.5
+</td>
+<td style="text-align:right;">
+0.048
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+4.28
+</td>
+<td style="text-align:right;">
+327.9
+</td>
+<td style="text-align:right;">
+0.184
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+1.40
+</td>
+<td style="text-align:right;">
+40.0
+</td>
+<td style="text-align:right;">
+0.848
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+3.73
+</td>
+<td style="text-align:right;">
+272.9
+</td>
+<td style="text-align:right;">
+0.096
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_number
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+2.66
+</td>
+<td style="text-align:right;">
+166.4
+</td>
+<td style="text-align:right;">
+0.172
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+0.75
+</td>
+<td style="text-align:right;">
+-25.2
+</td>
+<td style="text-align:right;">
+0.896
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+2.83
+</td>
+<td style="text-align:right;">
+183.3
+</td>
+<td style="text-align:right;">
+0.367
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Campanula rotundifolia
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+3.79
+</td>
+<td style="text-align:right;">
+278.7
+</td>
+<td style="text-align:right;">
+0.215
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Early flowering / Simultaneous flowering
+</td>
+<td style="text-align:right;">
+0.97
+</td>
+<td style="text-align:right;">
+-2.5
+</td>
+<td style="text-align:right;">
+0.998
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Early flowering / Late flowering
+</td>
+<td style="text-align:right;">
+3.69
+</td>
+<td style="text-align:right;">
+268.6
+</td>
+<td style="text-align:right;">
+0.016
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Hypochaeris radicata
+</td>
+<td style="text-align:left;">
+seed_weight
+</td>
+<td style="text-align:left;">
+Simultaneous flowering / Late flowering
+</td>
+<td style="text-align:right;">
+3.78
+</td>
+<td style="text-align:right;">
+278.3
+</td>
+<td style="text-align:right;">
+0.006
+</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><small>Repository: BeePriorityEffects-code · Data: Dryad <a href="https://doi.org/10.5061/dryad.31zcrjf2n">10.5061/dryad.31zcrjf2n</a>
+· Article: <a href="https://doi.org/10.1002/oik.12587">10.1002/oik.12587</a></small></p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

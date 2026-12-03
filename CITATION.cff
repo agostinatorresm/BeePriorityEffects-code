@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article."
+title: "BeePriorityEffects: data and code for 'Experimental flowering order shapes priority effects in plant-pollinator interactions'"
+authors:
+  - family-names: Torres
+    given-names: Agostina
+  - family-names: Chen
+    given-names: Wei-Ling
+  - family-names: Hille Ris Lambers
+    given-names: Janneke
+  - family-names: Waters
+    given-names: Susan
+license: MIT
+preferred-citation:
+  type: article
+  title: "Experimental flowering order shapes priority effects in plant-pollinator interactions"
+  authors:
+    - family-names: Torres
+      given-names: Agostina
+    - family-names: Chen
+      given-names: Wei-Ling
+    - family-names: Hille Ris Lambers
+      given-names: Janneke
+    - family-names: Waters
+      given-names: Susan
+  journal: "Oikos"
+  year: 2026
+  doi: "10.1002/oik.12587"

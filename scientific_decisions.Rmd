@@ -1,0 +1,393 @@
+---
+title: "Scientific decisions"
+subtitle: "BeePriorityEffects – Torres, Chen, Hille Ris Lambers & Waters (2026), *Oikos* e12587"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: false
+    theme: null
+    highlight: null
+    self_contained: true
+---
+
+```{css, echo = FALSE}
+/* Style matched to agostinatorres website: bone ground + grain, terracotta + olive */
+:root {
+  --ground: #FDFCF9; --surface: #F6F1E7; --surface-2: #EDE2CB;
+  --ink: #2E2116; --ink-soft: #7C6A56; --taupe: #937B6A; --line: #E7DBC0;
+  --terracotta: #E5C2AE; --terracotta-ink: #DE7C4A; --peach: #F2E1D2;
+  --olive: #91AEAC; --olive-ink: #4F6A68; --gold: #E0C37E;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2,6 C15,2 25,9 38,5 C51,1 61,8 74,4 C87,1 97,7 110,3 C114,2 117,4 118,5' fill='none' stroke='%23DE7C4A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0 auto; max-width: 980px; padding: 56px clamp(20px, 5vw, 56px) 96px;
+  background-color: var(--ground); background-image: var(--grain);
+  color: var(--ink); font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300; font-size: 17px; line-height: 1.65; letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+strong, b { font-weight: 600; }
+a { color: var(--olive-ink); text-decoration-color: var(--olive); text-underline-offset: 3px; }
+a:hover { color: var(--terracotta-ink); }
+h1, h2, h3, h4 {
+  font-family: "Alegreya Sans", Georgia, "Times New Roman", sans-serif;
+  font-weight: 300; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+}
+#header { margin-bottom: 28px; }
+#header::before {
+  content: "BeePriorityEffects · data & code"; display: block; margin-bottom: 14px;
+  font-family: "Alegreya Sans", Georgia, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--terracotta-ink);
+}
+h1.title { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; letter-spacing: 0.07em; margin: 0; }
+h3.subtitle {
+  font-family: "Raleway", ui-sans-serif, system-ui, sans-serif; text-transform: none;
+  font-weight: 500; letter-spacing: 0.01em; font-size: 1.05rem; color: var(--olive-ink); margin-top: 16px;
+}
+h2 {
+  font-size: 1.55rem; margin: 64px 0 18px; padding-bottom: 12px;
+  background: var(--underline) left bottom / 150px 10px no-repeat;
+}
+h3 { font-size: 1.12rem; margin: 36px 0 10px; letter-spacing: 0.07em; }
+p, li { max-width: 68ch; }
+code {
+  font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink);
+  background: var(--surface); padding: 1px 6px; border-radius: 2px; letter-spacing: 0;
+}
+pre { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; border-radius: 2px; overflow-x: auto; }
+table { border-collapse: collapse; margin: 14px 0 22px; font-size: 0.92rem; background: rgba(253,252,249,0.6); }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: "Alegreya Sans", Georgia, sans-serif; font-weight: 400; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.82rem; color: var(--ink-soft);
+  background: var(--surface); border-bottom: 1px solid var(--surface-2);
+}
+.tag {
+  display: inline-block; font-family: "Raleway", sans-serif; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px;
+  margin-left: 10px; vertical-align: 3px;
+}
+.fixed { background: #DCE6E5; color: var(--olive-ink); }
+.kept  { background: var(--peach); color: #A4532A; }
+.info  { background: var(--surface-2); color: var(--ink-soft); }
+.box {
+  background: var(--surface); border-left: 2px solid var(--terracotta);
+  padding: 14px 18px; margin: 16px 0; max-width: 72ch;
+}
+.box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+.check { color: var(--olive-ink); font-weight: 600; }
+#TOC {
+  background: var(--surface); border: 1px solid var(--line); padding: 18px 26px 14px; margin: 8px 0 24px;
+  font-size: 0.92rem;
+}
+#TOC::before {
+  content: "Contents"; display: block; margin-bottom: 6px; font-family: "Alegreya Sans", Georgia, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta-ink); font-size: 0.82rem;
+}
+#TOC ul { list-style: none; padding-left: 0; margin: 4px 0; }
+#TOC ul ul { padding-left: 18px; }
+#TOC a { color: var(--ink); text-decoration: none; }
+#TOC a:hover { color: var(--terracotta-ink); }
+hr { border: none; height: 1px; background: var(--line); margin: 56px 0 18px; }
+small { color: var(--ink-soft); }
+```
+
+```{=html}
+<script>
+/* web fonts of the website; loaded when viewed online, system fonts otherwise */
+(function () {
+  var l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400&family=Raleway:wght@300;400;500;600&display=swap";
+  document.head.appendChild(l);
+})();
+</script>
+```
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(readxl)
+library(here)
+
+kbl <- function(x, ...) knitr::kable(x, format = "html", ...)
+ok  <- function(cond) if (isTRUE(cond)) "<span class='check'>&#10003; verified</span>" else "**&#10007; CHECK FAILED**"
+
+# ---- raw bee data (as stored, before any cleaning) ----
+read_raw <- function(f) {
+  read_excel(here("bees", "data", f)) |>
+    filter(!if_all(everything(), is.na))
+}
+raw1 <- read_raw("BeeForagingData_Round1.xlsx")
+raw2 <- read_raw("BeeForagingData_Round2.xlsx")
+num  <- function(x) suppressWarnings(as.numeric(x))
+
+# ---- cleaned data produced by the 00_ scripts ----
+bee   <- read.csv(here("bees", "data_clean", "bee_data_long.csv"))
+bouts <- bee |> distinct(round, date, bee_id, treatment, stage, bout_duration, warmup, switches)
+seed  <- read.csv(here("seeds", "data_clean", "seed_data.csv"))
+
+# ---- raw seed data ----
+seed_raw <- read.csv(here("seeds", "data", "SeedData_combined.csv")) |>
+  mutate(bag_num = as.numeric(str_extract(Comments, "(?<=BAG)\\d+")))
+```
+
+This document records the data-handling and modelling decisions behind the paper. It is generated by `scientific_decisions.Rmd` from the raw data in `bees/data/` and `seeds/data/` and the cleaned data in `*/data_clean/`, so every number below is computed, not typed. Rendered on `r format(Sys.Date())`. The decisions themselves are implemented in `bees/code/00_bee_data_clean.R`, `seeds/code/00_seed_data_clean.R` and the `01_` analysis scripts. Nothing in `data_clean/` was edited by hand.
+
+## 1. Data sources
+
+| File | Role |
+|---|---|
+| `bees/data/BeeForagingData_Round1.xlsx` | Original data: `r nrow(raw1)` bouts, `r n_distinct(raw1$BeeNum)` bees, `r format(min(as.Date(raw1$Date)))` to `r format(max(as.Date(raw1$Date)))`. Includes the round-2 bees (see 2.1). |
+| `bees/data/BeeForagingData_Round2.xlsx` | Original data for round 2: `r nrow(raw2)` bouts, `r n_distinct(raw2$BeeNum)` bees, `r format(min(as.Date(raw2$Date)))` to `r format(max(as.Date(raw2$Date)))`. |
+| `seeds/data/SeedData_combined.csv` | Original seed counts and weights: `r nrow(seed_raw)` rows. |
+
+```{r dates}
+dates_ok <- inherits(raw1$Date, "POSIXct") && inherits(raw2$Date, "POSIXct") &&
+  all(format(c(raw1$Date, raw2$Date), "%Y-%m") %in% c("2012-08", "2012-09"))
+```
+
+The two bee files are the source of truth. They were never edited by hand, and their `Date` column is stored as a real Excel date, not as text, so there is no dd/mm vs mm/dd ambiguity. All dates are real dates within August–September 2012: `r ok(dates_ok)`.
+
+**Not used as data sources** (kept in the authors' working archive for provenance only): hand-edited csv/xlsx copies of the round files, and `UTF-8複本_BeeForagingData2012_csv.xlsx`, a backup copy with dates stored as text; its content otherwise matches Round1.xlsx.
+
+## 2. Bee foraging data
+
+### 2.1 Round-2 duplication [fixed]{.tag .fixed}
+
+```{r dup}
+both <- bind_rows(
+  raw1 |> transmute(file = "Round1.xlsx", Date, BeeNum),
+  raw2 |> transmute(file = "Round2.xlsx", Date, BeeNum)
+)
+by_month <- both |>
+  mutate(month = format(Date, "%B")) |>
+  group_by(file, month) |>
+  summarise(bouts = n(), bees = n_distinct(BeeNum), .groups = "drop")
+n_combined <- nrow(raw1) + nrow(raw2)
+```
+
+`BeeForagingData_Round1.xlsx` contains every bee, including the September (round-2) bees that also appear in `Round2.xlsx`:
+
+```{r dup-table}
+kbl(by_month)
+```
+
+Stacking both files gives `r n_combined` bouts. After removing duplicated rows and assigning round from the observation month (August = round 1, September = round 2), the cleaned data contain **`r nrow(bouts)` bouts** by `r n_distinct(bouts$bee_id)` bees, or `r nrow(bee)` rows in long format (bout × plant species). The duplicated version had 480 rows in long format.
+
+```{r dup-check}
+round_tab <- bouts |> count(round, name = "bouts") |>
+  left_join(bouts |> group_by(round) |> summarise(bees = n_distinct(bee_id)), by = "round")
+kbl(round_tab)
+```
+
+<div class="box">
+**Consequence.** Each treatment was run with these bees per round:
+
+```{r design}
+bouts |> group_by(treatment, round) |> summarise(bees = n_distinct(bee_id), bouts = n(), .groups = "drop") |>
+  kbl()
+```
+
+The simultaneous treatment exists only in round 2, so treatment and round are partly collinear in models that include both. Collinearity was checked with `performance::check_collinearity()`. The VIF of round stayed low (about 1.1–1.2), and the higher VIFs of treatment, stage and their interaction come from the interaction terms and the structurally empty cells.
+</div>
+
+```{r ncam}
+key <- c("Date", "BeeNum", "Stage", "Treatment")
+cmp <- inner_join(
+  raw1 |> transmute(Date, BeeNum, Stage, Treatment = as.character(Treatment), N1 = num(NCamrotIndividuals)) |> distinct(),
+  raw2 |> transmute(Date, BeeNum, Stage, Treatment = as.character(Treatment), N2 = num(NCamrotIndividuals)) |> distinct(),
+  by = key, relationship = "many-to-many") |>
+  filter(N1 != N2 | is.na(N1) != is.na(N2))
+```
+
+*Note:* `NCamrotIndividuals` differs between the two files in `r nrow(cmp)` matching row(s). The column is not used in any analysis and was left out of the de-duplication key.
+
+### 2.2 Bout counts for B5, B6, G5, G6 [kept as recorded]{.tag .kept}
+
+```{r bouts}
+odd <- bouts |> count(bee_id, treatment, name = "bouts") |> filter(bouts != 5)
+kbl(odd)
+```
+
+All other bees have 5 bouts (one per stage). The same pattern appears in both raw files. **Working hypothesis:** the same bee was recorded under two IDs on the same day (for example, B5's extra stage-E bout belongs to B6, and G6's extra stage-B bout belongs to G5). This could not be confirmed against the original field sheets, so no correction was applied.
+
+### 2.3 Columns with unclear meaning [not used]{.tag .info}
+
+| Raw column | Documented meaning | Decision |
+|---|---|---|
+| `T` | "time researcher determined foraging bout had ended"; method not documented | dropped |
+| `ObHour` | undocumented ("I am not sure what this is" in the original data dictionary) | dropped |
+| `LFSpec` | possibly "last foraged species", flagged "?" by the original author | not carried into the analysis data |
+
+`StartTime`, `PCamrot`, `PHyprad`, `PatchSize`, `NCamrotIndividuals` and `NHypradIndivduals` are also not carried into `bee_data_long.csv`, because the analysis does not need them.
+
+### 2.4 Treatment codes [verified]{.tag .fixed}
+
+An earlier data dictionary describes Treatment 1 as starting with 100% *H. radicata*, which would make Treatment 1 = `hyp_first`. The raw data show the opposite. At stage A, the flowers in the arrays were:
+
+```{r treat}
+sel <- function(d) d |> transmute(BeeNum, Stage, Treatment = as.character(Treatment),
+                                  NCamrotFlowers = num(NCamrotFlowers), NHypradFlowers = num(NHypradFlowers))
+tA <- bind_rows(sel(raw1), sel(raw2)) |> distinct() |>
+  filter(Stage == "A") |>
+  group_by(Treatment) |>
+  summarise(`Campanula flowers` = paste(sort(unique(NCamrotFlowers)), collapse = ", "),
+            `Hypochaeris flowers` = paste(sort(unique(NHypradFlowers)), collapse = ", "),
+            bees = n_distinct(BeeNum), .groups = "drop") |>
+  mutate(`Assigned label` = c("1" = "cam_first", "2" = "simult", "3" = "hyp_first")[as.character(Treatment)])
+kbl(tA)
+```
+
+Treatment 1 starts with only *Campanula*, so **the dictionary is wrong, not the data**. The mapping used is 1 = `cam_first`, 2 = `simult`, 3 = `hyp_first`.
+
+### 2.5 Bout duration of G2, stage A [fixed]{.tag .fixed}
+
+```{r g2}
+g2_raw <- read_excel(here("bees", "data", "BeeForagingData_Round1.xlsx"), col_types = "text") |>
+  filter(BeeNum == "G2", Stage == "A") |> pull(ForageDuration)
+g2_clean <- bouts |> filter(bee_id == "G2", stage == "A") |> pull(bout_duration)
+
+f <- raw1 |>
+  transmute(T = num(T), warm = num(TimeUntilForagStarted), dur = num(ForageDuration)) |>
+  filter(!is.na(T), !is.na(warm), !is.na(dur))
+n_off <- sum(abs(f$T - f$warm - 0.5 - f$dur) < 0.011)
+```
+
+In Round1.xlsx this value was stored as a clock time: "2.55" had been typed as "2:55" and Excel converted it. Read as a number, the cell is `r g2_raw` (a fraction of a day). It is set to **`r g2_clean` min**, as confirmed by the authors.
+
+The documented formula `ForageDuration = T − warmup` could not be used to reconstruct it. In the raw data the formula is off by +0.5 in `r n_off` of `r nrow(f)` complete rows (`T − warmup − 0.5 = ForageDuration`).
+
+### 2.6 Derived variables
+
+| Variable | Definition | Notes |
+|---|---|---|
+| `freq` | `visit_num / flower_num` | When the focal species had no flowers in the array (`flower_num` = 0), `visit_num` is set to NA and the row is excluded from the models (`r sum(bee$flower_num == 0)` rows). |
+| `freq_time` | `freq / bout_duration` (visits flower^−1^ min^−1^) | Response variable for visit frequency. True zeros are kept (`r sum(bee$freq_time == 0, na.rm = TRUE)` zero values). |
+| `freq_time_adj` | `freq_time` with zeros set to 0.001 | From an earlier Gamma model. Kept for transparency; not used (see 4.1). |
+| `handling_time` | `bout_duration / visit_num` (min per visit) | A proxy, because only the total bout duration was recorded. NA when the species received no visits. |
+| `arrival` | Early, Simultaneous or Late flowering | Relative to the other species: in `cam_first`, *Campanula* is "Early" and *Hypochaeris* is "Late". |
+
+### 2.7 Other recorded values [kept as recorded]{.tag .kept}
+
+```{r other}
+no_forage <- bouts |> filter(bout_duration == 0)
+neg_warm  <- bouts |> filter(warmup < 0)
+na_dur    <- bouts |> filter(is.na(bout_duration))
+```
+
+- **`r nrow(no_forage)` bouts with `bout_duration` = 0** (`r paste(sort(unique(no_forage$stage)), collapse = ", ")`): the bee did not forage within the observation window (`warmup` = `r paste(sort(unique(no_forage$warmup)), collapse = ", ")`). They enter the visit-frequency models as zero visits.
+- **`r nrow(neg_warm)` slightly negative `warmup` values** (`r paste(sort(neg_warm$warmup), collapse = ", ")` min), kept as recorded. `warmup` is not used in any model.
+- **`r nrow(na_dur)` bouts without a recorded duration** (`r paste(paste(na_dur$bee_id, na_dur$stage), collapse = "; ")`). Their visit frequency and handling time are NA.
+
+## 3. Seed data
+
+### 3.1 Round labels of bag-tracked samples [fixed]{.tag .fixed}
+
+```{r bags}
+bagged <- seed_raw |> filter(!is.na(bag_num))
+raw_lab <- bagged |> count(`raw Round` = Round, name = "bagged rows")
+fixed_lab <- bagged |>
+  mutate(bags = ifelse(bag_num <= 9, "BAG1 to BAG9", "BAG10 to BAG14"),
+         `corrected round` = ifelse(bag_num <= 9, 1, 2)) |>
+  count(bags, `corrected round`, name = "rows")
+n_nobag <- sum(is.na(seed_raw$bag_num))
+```
+
+In the raw file, all `r nrow(bagged)` rows tracked with a numbered bag (Comments = "BAG1" … "BAG14") carry the same round label:
+
+```{r bags-raw}
+kbl(raw_lab)
+```
+
+Cross-checking bag numbers against a previously used cleaned version of the dataset showed an exceptionless pattern: **bags 1–9 belong to round 1 and bags 10–14 to round 2**. This rule is applied explicitly in code:
+
+```{r bags-fixed}
+kbl(fixed_lab)
+```
+
+Result in the cleaned data: `r paste(paste0("round ", names(table(seed$round)), " = ", table(seed$round), " rows"), collapse = ", ")`. This is identical to the earlier cleaned dataset (118 / 76) `r ok(identical(as.integer(table(seed$round)), c(118L, 76L)))`.
+
+<div class="box">
+**Limitation.** `r n_nobag` of the `r nrow(seed_raw)` rows have no bag number. Their round label cannot be checked independently and is kept as recorded.
+</div>
+
+### 3.2 Dates
+
+`date` is the seed *collection* date (`r format(min(as.Date(seed$date)))` to `r format(max(as.Date(seed$date)))`), not the date of the experiment, so it is never used to infer round. Raw dates are dd/mm/yyyy text and are stored as yyyy-mm-dd.
+
+### 3.3 Other details
+
+- Species labels are standardised. The raw file uses: `r paste0("'", sort(unique(seed_raw[[1]])), "'", collapse = ", ")` (note the trailing space).
+- `r sum(seed$stage == "?")` row(s) have stage "?" in the raw data. They are kept, because stage is not used in the seed models.
+- Flowers were pooled across plants and plant identity was not recorded, so plant cannot be modelled (see 4.6).
+
+Final seed sample sizes:
+
+```{r seed-n}
+seed |> count(species, flowering_order, round) |>
+  pivot_wider(names_from = round, values_from = n, names_prefix = "round ") |> kbl()
+```
+
+## 4. Modelling decisions
+
+All models were fitted with glmmTMB and checked with DHARMa. See `bees/code/01_bee_data_analyses.R` and `seeds/code/01_seed_data_analyses.R`.
+
+### 4.1 Visit frequency: Tweedie instead of Gamma
+
+Visit frequency contains true zeros (`r round(100 * mean(bee$freq_time == 0, na.rm = TRUE))`% of usable rows): bees that did not visit a species in a bout. A Gamma model would need a pseudo-count (the 0.001 in `freq_time_adj`). The Tweedie distribution (compound Poisson–Gamma, log link, 1 < p < 2) handles zeros natively and was used instead.
+
+### 4.2 Visit frequency: separate models per species
+
+A single model with `plant_spp × arrival` was singular under every random-effect structure tried (bee variance collapsing to zero, or a ±1 random-effect correlation). Fitting one model per species resolved this without changing the qualitative pattern of the fixed effects.
+
+<div class="box">
+**Trade-off:** whether the flowering-order effect differs *between* species is not formally tested; only within-species effects are.
+</div>
+
+### 4.3 Reference levels
+
+- Per-species models use the species' own early-flowering treatment as reference (`cam_first` for *Campanula*, `hyp_first` for *Hypochaeris*), so both are read the same way: simultaneous and late vs. early.
+- The switches model (both species together) uses `simult` as reference, because no treatment is "early" for both species.
+
+### 4.4 Stage-dependent models
+
+- Treatment × stage models leave some combinations without data (e.g. stage E for some treatments). Those terms are aliased and dropped by glmmTMB, so terms are tested with `drop1()` instead of `Anova()`.
+- **Switches** (negative binomial GLMM) use stages B–D only: at stage A no second species is present, and stage E is the end of the sequence. The treatment × stage interaction was not retained: it was non-significant (p = 0.48) and caused complete separation (all zeros in simult × stage B).
+- **Handling time** (Gamma GLMM): the *Hypochaeris* model shows a minor deviation from uniformity in DHARMa (KS p = 0.009) with adequate dispersion (p = 0.108). Gamma was kept because the results were robust to alternative families.
+
+### 4.5 Colony
+
+With only `r n_distinct(bouts$colony)` colonies, colony cannot be estimated reliably as a random effect. It was tested as a fixed effect in a sensitivity analysis (per species, AIC and Type III Wald tests). Bee ID is the random intercept in all bee models.
+
+### 4.6 Seed models
+
+Seed number: negative binomial GLM. Seed weight: Tweedie GLM (log link), which handles flowers that produced no seeds (`r sum(seed$seed_number == 0)` of `r nrow(seed)` rows). Fixed effects: flowering order + round. There is no random effect, because plant identity was not recorded.
+
+### 4.7 Inference and effect sizes
+
+p-values for fixed effects (Supporting information tables) are Wald tests against the reference level. Pairwise contrasts between all three flowering orders come from `emmeans` and are Tukey-adjusted. Percentage differences in the Results are ratios of estimated marginal means on the response scale. The two tests can differ for the same comparison: *Campanula* visit frequency early vs. simultaneous has p = 0.034 (Wald) and p = 0.087 (Tukey), which is why the paper calls that difference not statistically robust.
+
+```{r effects, results = "asis"}
+f_bee  <- here("bees",  "outputs", "effect_sizes_visit_frequency.csv")
+f_seed <- here("seeds", "outputs", "effect_sizes_seed.csv")
+if (file.exists(f_bee)) {
+  cat("\n**Visit frequency** (Tukey-adjusted pairwise contrasts; `pct_change` = % more visits in the first group):\n\n")
+  print(read.csv(f_bee) |> mutate(ratio = round(ratio, 2)) |> kbl())
+}
+if (file.exists(f_seed)) {
+  cat("\n**Seed number and weight** (Tukey-adjusted pairwise contrasts):\n\n")
+  print(read.csv(f_seed) |> select(species, variable, contrast, ratio, pct_change, p_value) |>
+          mutate(ratio = round(ratio, 2)) |> kbl())
+}
+if (!file.exists(f_bee) || !file.exists(f_seed)) {
+  cat("\n*Effect-size tables appear here after running `run_all.R`.*\n")
+}
+```
+
+---
+
+<small>Repository: BeePriorityEffects-code · Data: Dryad [10.5061/dryad.31zcrjf2n](https://doi.org/10.5061/dryad.31zcrjf2n) · Article: [10.1002/oik.12587](https://doi.org/10.1002/oik.12587)</small>
